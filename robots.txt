@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tuncaichizo.github.io/kajiya/sitemap.xml

@@ -1,0 +1,13 @@
+/* Font: Barlow Condensed, SIL Open Font License 1.1 */
+@font-face{font-family:B;font-weight:500;font-display:swap;src:url(b5.woff2) format("woff2")}
+@font-face{font-family:B;font-weight:600;font-display:swap;src:url(b6.woff2) format("woff2")}
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#171d36;color:#e9ecf8;font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:#121730;border-bottom:1px solid #3a4675;padding:14px max(20px,calc(50% - 420px));display:flex;gap:28px;align-items:baseline}
+main,footer{max-width:880px;margin:auto;padding:30px 20px}footer{border-top:1px solid #3a4675;color:#a3aed2;font-size:14px}footer p{margin:0 0 4px}
+.ad{font:600 28px/1 B,"Arial Narrow",sans-serif;text-decoration:none}h1,h2,h3{font-family:B,"Arial Narrow",sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:40px}h2{font-size:25px;margin-bottom:8px}h3{font-size:20px;margin-top:14px}section{margin-top:34px}p{margin:6px 0;max-width:70ch}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:#5c6aa3}a:hover{color:#ffb55a}:focus-visible{outline:2px solid #ffb55a;outline-offset:2px}
+.sis{color:#a3aed2}b{color:#62d6aa;font-weight:600}ul{margin:8px 0;padding-left:20px}.st,.cip{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}.st{font:600 22px B,"Arial Narrow",sans-serif;color:#ffb55a;margin:16px 0}
+.d{display:inline-block;background:#ffb55a;color:#231703;border-radius:9px;padding:9px 16px;text-decoration:none;font-weight:600;margin:8px 0}.d:hover{color:#231703;background:#ffc67d}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 14px 7px 0;border-bottom:1px solid #2c3660;vertical-align:top}th{font-weight:400;color:#a3aed2;font-size:14px}
