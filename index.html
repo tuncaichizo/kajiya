@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YWdHLwfIrz5E0oI9lhpi+1/GzWwh92x6cDYfHYICi/4=' 'sha256-+zyzMRIp2MomQXVIwK8X8jRCy7sW+sph5aJ+GbKWxjI=' 'sha256-wU8FA9w23xhUXAwkqYg99UVLBd+VmSeJ3vkm1JeMpy0='; style-src 'unsafe-inline'; font-src data:; img-src data: 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YWdHLwfIrz5E0oI9lhpi+1/GzWwh92x6cDYfHYICi/4=' 'sha256-+zyzMRIp2MomQXVIwK8X8jRCy7sW+sph5aJ+GbKWxjI=' 'sha256-Q5z0A/zVoGYyZPlYlOlPBz5vEkM6afa8VDEZLKMWUfw='; style-src 'unsafe-inline'; font-src data:; img-src data: 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kajiya: NinjaManager item finder and drop map</title>
 <meta property="og:type" content="website">
@@ -1456,8 +1456,8 @@ var S, haberVar = false;
 (function () {
   var k = null; try { k = JSON.parse(localStorage.getItem(ANAHTAR)); } catch (e) {}
   if (k && Array.isArray(k.takimlar)) k.takimlar = k.takimlar.filter(function (x) { return x && typeof x === 'object'; }); if (k && !Array.isArray(k.kars)) k.kars = [];
-  if (k && Array.isArray(k.takimlar) && k.takimlar.length) { S = { dil: k.dil === 'en' ? 'en' : 'tr', aktif: k.aktif | 0, takimlar: k.takimlar.map(duzelt), kars: (k.kars || []).filter(function (n) { return D[n]; }).slice(0, 4), set: k.set, birsiz: !!k.birsiz, ks: k.ks }; haberVar = !!(KIS && KIS.surum !== k.ks); }
-  else { S = { dil: KIS ? 'tr' : /^tr/i.test(navigator.language || '') ? 'tr' : 'en', aktif: 0, takimlar: KIS ? KIS.takimlar.map(duzelt) : [yeniTakim('Team 1')], kars: [], ks: KIS && KIS.surum }; }
+  if (k && Array.isArray(k.takimlar) && k.takimlar.length) { S = { dil: KIS ? k.dil === 'en' ? 'en' : 'tr' : k.dilSec && k.dil === 'tr' ? 'tr' : 'en', dilSec: !!k.dilSec, aktif: k.aktif | 0, takimlar: k.takimlar.map(duzelt), kars: (k.kars || []).filter(function (n) { return D[n]; }).slice(0, 4), set: k.set, birsiz: !!k.birsiz, ks: k.ks }; haberVar = !!(KIS && KIS.surum !== k.ks); }
+  else { S = { dil: KIS ? 'tr' : 'en', aktif: 0, takimlar: KIS ? KIS.takimlar.map(duzelt) : [yeniTakim('Team 1')], kars: [], ks: KIS && KIS.surum }; }
   try { var sk = sessionStorage.getItem(ANAHTAR); if (sk != null) S.aktif = sk | 0; } catch (e) {} // her sekme kendi takimini hatirlar
   if (!S.takimlar[S.aktif]) S.aktif = 0;
   var q = S.set || {}; S.set = { i: [0, 1, 2, 3].map(function (j) { var n = q.i && q.i[j]; return D[n] && /^(item|lw)$/.test(D[n].t) ? n : ''; }), bl: D[q.bl] && D[q.bl].t === 'bl' ? q.bl : '', lv: Math.round(sinir(q.lv, 1, 99, 10)), nlv: Math.round(sinir(q.nlv, 1, 200, 40)) };
@@ -1993,7 +1993,7 @@ function topluIsle(m) { var o = topluOku(m), y = o.y, ok = Object.keys(o.l).leng
 
 /* ---------- olaylar ---------- */
 var IS = {
-  dil: function () { S.dil = S.dil === 'tr' ? 'en' : 'tr'; sakla(); ciz(); },
+  dil: function () { S.dil = S.dil === 'tr' ? 'en' : 'tr'; S.dilSec = true; sakla(); ciz(); },
   ftur: function (d) { F.tur = d.v; F.kac = 60; ciz(); }, fuc: function () { F.uc = !F.uc; F.kac = 60; if (F.uc) { F.sira0 = F.sira; F.sira = 's_savas'; } else if (F.sira === 's_savas' && F.sira0) F.sira = F.sira0; ciz(); }, ftemiz: function () { F.uc = F.acik = false; F.tur = F.stat = F.etki = F.kaynak = ''; if (F.sira === 's_stat') F.sira = 's_savas'; ciz(); }, fdaha: function () { F.kac += 100; ciz(); },
   sakd: function () { U.sak = true; ciz(); }, uacik: function () { U.acik = !U.acik; ciz(); }, facik: function () { F.acik = !F.acik; F.kac = 60; ciz(); }, bolac: function () { H.sec = !H.sec; ciz(); }, bolgit: function () { H.sec = true; location.hash = '#/harita'; }, bolhep: function (d) { var g = anlik(), k = T().kapali = {}; if (d.v === '0') Object.keys(YER).forEach(function (b) { if (!YER[b].hof) k[b] = 1; }); sakla(); ciz(); tost(t(d.v === '0' ? 'bolHepK' : 'bolHepA'), g); }, kapali: function (d) { var k = T().kapali; if (k[d.n]) delete k[d.n]; else k[d.n] = 1; sakla(); ciz(); },
   utur: function (d) { U.tur = d.v; U.kac = 40; ciz(); }, ufeda: function () { U.feda = !U.feda; ciz(); }, udaha: function () { U.kac += 80; ciz(); },
